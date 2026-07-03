@@ -311,6 +311,8 @@ const lightboxImage = ref<LightboxImage | null>(null)
 const currentTime = ref(Date.now())
 let cleanupPageAnimations: (() => void) | null = null
 let countdownTimer: ReturnType<typeof setInterval> | null = null
+const publicBase = useRuntimeConfig().app.baseURL.replace(/\/$/, "")
+const publicAsset = (path: string) => `${publicBase}${path}`
 
 const setLanguage = (code: Locale) => {
   locale.value = code
@@ -449,7 +451,7 @@ const pages = {
       title: "ผังพื้นที่งานหนองแด: สวนพืชสวนโลกบนพื้นที่ชุ่มน้ำ",
       text:
         "แผนผังพื้นที่งานจากเว็บไซต์ทางการแสดงให้เห็นว่างานไม่ได้เป็นเพียงสวนจัดแสดง แต่เป็นเมืองพืชสวนริมพื้นที่ชุ่มน้ำ มีอาคารนิทรรศการ สวนนานาชาติ สวนกล้วยไม้ สวนไม้ดอกไม้ประดับ พื้นที่ผีเสื้อ อาคารเรือนกระจก หมู่บ้านอีสาน และสะพานข้ามน้ำที่เชื่อมประสบการณ์ทั้งหมดเข้าด้วยกัน",
-      image: "/assets/expo-masterplan.png",
+      image: publicAsset("/assets/expo-masterplan.png"),
       imageAlt: "ผังพื้นที่งานมหกรรมพืชสวนโลก อุดรธานี 2569 พร้อมป้ายกำกับโซนต่าง ๆ",
       imageTitle: "ผังพื้นที่งานมหกรรมพืชสวนโลก อุดรธานี 2569",
       imageCaption: "คลิกเพื่อชมรายละเอียดแบบเต็มจอ",
@@ -762,7 +764,7 @@ const pages = {
       title: "Nong Dae Site Plan: A Wetland Garden City for the Expo",
       text:
         "The official site plan presents the expo as more than a garden display. It is a wetland botanical city with exhibition buildings, international gardens, orchid and ornamental plant zones, greenhouses, an Isan village, butterfly gardens, activity areas, and water-crossing bridges that connect the whole visitor journey.",
-      image: "/assets/expo-masterplan.png",
+      image: publicAsset("/assets/expo-masterplan.png"),
       imageAlt: "Master plan of Udon Thani International Horticultural Expo 2026 with labeled exhibition zones",
       imageTitle: "Udon Thani International Horticultural Expo 2026 Site Plan",
       imageCaption: "Click to view the full-size plan",
@@ -1074,7 +1076,7 @@ const pages = {
       title: "Nong Dae 总平面图：湿地上的世界园艺花园城市",
       text:
         "官方网站的展区平面图显示，这里不只是花园展示，而是一座以湿地为核心的园艺城市。展区包含展览建筑、国际花园、兰花与观赏植物区、温室、伊森村、蝴蝶花园、活动空间以及连接各区域的水上桥梁。",
-      image: "/assets/expo-masterplan.png",
+      image: publicAsset("/assets/expo-masterplan.png"),
       imageAlt: "2026 乌隆他尼世界园艺博览会总平面图与展区标注",
       imageTitle: "2026 乌隆他尼世界园艺博览会展区平面图",
       imageCaption: "点击查看完整大图",
@@ -1308,7 +1310,7 @@ useSeoMeta({
   ogTitle: "Udon Thani International Horticultural Expo 2026",
   ogDescription:
     "สัมผัสสวนอนาคตริมพื้นที่ชุ่มน้ำหนองแดผ่าน Three.js, GSAP ScrollTrigger และระบบสลับภาษา ไทย อังกฤษ จีน",
-  ogImage: "/assets/udon-expo-hero.png"
+  ogImage: publicAsset("/assets/udon-expo-hero.png")
 })
 
 onMounted(async () => {

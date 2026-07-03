@@ -1,9 +1,0 @@
-{
-  "pid": 91424,
-  "startedAt": 1783094251636,
-  "command": "dev",
-  "cwd": "/Users/artkung/Documents/Project",
-  "port": 5173,
-  "hostname": "127.0.0.1",
-  "url": "http://127.0.0.1:5173"
-}

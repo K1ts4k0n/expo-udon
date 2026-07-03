@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   modules: ["@nuxt/image"],
   css: ["~/assets/css/main.css"],
   app: {
+    baseURL: process.env.NUXT_APP_BASE_URL || "/",
     head: {
       htmlAttrs: { lang: "th" },
       titleTemplate: "%s | Udon Horti Expo 2026",
