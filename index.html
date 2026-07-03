@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="เว็บไซต์ประชาสัมพันธ์โครงการมหกรรมพืชสวนโลก อุดรธานี 2569 พร้อมระบบสลับภาษา ไทย อังกฤษ และจีน"
+    />
+    <title>มหกรรมพืชสวนโลก อุดรธานี 2569</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <div class="motion-layer" aria-hidden="true">
+        <span class="leaf leaf-one"></span>
+        <span class="leaf leaf-two"></span>
+        <span class="petal petal-one"></span>
+        <span class="petal petal-two"></span>
+        <span class="petal petal-three"></span>
+      </div>
+
+      <header class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Udon Thani Expo 2026">
+          <span class="brand-mark"><i data-lucide="sprout"></i></span>
+          <span class="brand-text">
+            <strong>UDON HORTI EXPO</strong>
+            <small>2026</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#top" data-i18n="nav.home">หน้าแรก</a>
+          <a href="#about" data-i18n="nav.about">เกี่ยวกับโครงการ</a>
+          <a href="#activities" data-i18n="nav.activities">กิจกรรม</a>
+          <a href="#zones" data-i18n="nav.zones">โซนจัดแสดง</a>
+          <a href="#map" data-i18n="nav.map">แผนที่</a>
+          <a href="#news" data-i18n="nav.news">ข่าวสาร</a>
+          <a href="#contact" data-i18n="nav.contact">ติดต่อเรา</a>
+        </nav>
+        <div class="language-switch" aria-label="Language switcher">
+          <button class="lang-btn is-active" type="button" data-lang="th">ไทย</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="zh">中文</button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <img class="hero-bg" src="./assets/udon-expo-hero.png" alt="" />
+          <div class="hero-shade"></div>
+          <canvas id="garden-canvas" aria-hidden="true"></canvas>
+          <div class="hero-content">
+            <p class="kicker" data-i18n="hero.kicker">Udon Thani International Horticultural Expo 2026</p>
+            <h1 id="hero-title" data-i18n="hero.title">มหกรรมพืชสวนโลก อุดรธานี 2569</h1>
+            <p class="hero-copy" data-i18n="hero.copy">
+              สัมผัสความงดงามของพืชสวนระดับโลก ใจกลางบรรยากาศธรรมชาติของพื้นที่ชุ่มน้ำหนองแด
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#about">
+                <i data-lucide="leaf"></i>
+                <span data-i18n="hero.primary">เข้าชมรายละเอียดงาน</span>
+              </a>
+              <a class="secondary-action" href="#activities">
+                <i data-lucide="sparkles"></i>
+                <span data-i18n="hero.secondary">สำรวจกิจกรรม</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-facts" aria-label="Expo quick facts">
+            <div>
+              <span data-i18n="facts.dateLabel">วันที่จัดงาน</span>
+              <strong data-i18n="facts.date">1 พ.ย. 2569 - 14 มี.ค. 2570</strong>
+            </div>
+            <div>
+              <span data-i18n="facts.locationLabel">สถานที่</span>
+              <strong data-i18n="facts.location">พื้นที่ชุ่มน้ำหนองแด อุดรธานี</strong>
+            </div>
+            <div>
+              <span data-i18n="facts.durationLabel">ระยะเวลา</span>
+              <strong data-i18n="facts.duration">134 วันแห่งสวนโลก</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="countdown-band" aria-label="Countdown">
+          <div class="countdown-copy">
+            <p data-i18n="countdown.label">นับถอยหลังสู่มหกรรมพืชสวนโลก</p>
+            <h2 data-i18n="countdown.title">จากพื้นที่ชุ่มน้ำอีสาน สู่เวทีพืชสวนระดับนานาชาติ</h2>
+          </div>
+          <div class="countdown-grid" data-countdown>
+            <div><strong data-time="days">000</strong><span data-i18n="countdown.days">วัน</span></div>
+            <div><strong data-time="hours">00</strong><span data-i18n="countdown.hours">ชั่วโมง</span></div>
+            <div><strong data-time="minutes">00</strong><span data-i18n="countdown.minutes">นาที</span></div>
+            <div><strong data-time="seconds">00</strong><span data-i18n="countdown.seconds">วินาที</span></div>
+          </div>
+        </section>
+
+        <section id="about" class="section about-section">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="about.eyebrow">About the Project</p>
+            <h2 data-i18n="about.title">งานพืชสวนที่เล่าเรื่องชีวิต น้ำ และความยั่งยืน</h2>
+            <p data-i18n="about.copy">
+              โครงการมหกรรมพืชสวนโลก อุดรธานี 2569 ชวนผู้เข้าชมมองเห็นพลังของธรรมชาติผ่านสวน ดอกไม้ พืชท้องถิ่น และนวัตกรรมสีเขียวที่เชื่อมโยงผู้คนเข้ากับพื้นที่ชุ่มน้ำอย่างงดงาม
+            </p>
+          </div>
+          <div class="about-grid" aria-label="Project pillars">
+            <article class="pillar reveal">
+              <i data-lucide="users-round"></i>
+              <h3 data-i18n="pillars.people.title">ผู้คน</h3>
+              <p data-i18n="pillars.people.copy">ต้อนรับผู้มาเยือนด้วยวัฒนธรรมอีสาน รอยยิ้มของชุมชน และประสบการณ์ที่อบอุ่นแบบเจ้าบ้าน</p>
+            </article>
+            <article class="pillar reveal">
+              <i data-lucide="waves"></i>
+              <h3 data-i18n="pillars.water.title">สายน้ำ</h3>
+              <p data-i18n="pillars.water.copy">พื้นที่ชุ่มน้ำหนองแดเป็นหัวใจของงาน ถ่ายทอดเรื่องน้ำ การฟื้นฟู และการอยู่ร่วมกับระบบนิเวศ</p>
+            </article>
+            <article class="pillar reveal">
+              <i data-lucide="sprout"></i>
+              <h3 data-i18n="pillars.plants.title">พืชพรรณ</h3>
+              <p data-i18n="pillars.plants.copy">ชมสวนบัว ไม้ดอกเมืองร้อน กล้วยไม้ ไม้ประดับ และแนวคิดเกษตรเมืองที่สวยงามและใช้ได้จริง</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="activities" class="section activities-section">
+          <div class="section-heading align-left">
+            <p class="eyebrow" data-i18n="activities.eyebrow">Activities</p>
+            <h2 data-i18n="activities.title">กิจกรรมที่ทำให้งานมีชีวิตชีวาตลอด 134 วัน</h2>
+          </div>
+          <div class="program-layout">
+            <article class="feature reveal">
+              <img src="./assets/udon-expo-symbolic.webp" alt="" />
+              <div>
+                <h3 data-i18n="activities.garden.title">เส้นทางสวนโลก</h3>
+                <p data-i18n="activities.garden.copy">เดินชมสวนจากนานาชาติและสวนไทยร่วมสมัย พร้อมจุดถ่ายภาพที่ออกแบบให้เข้ากับธรรมชาติ</p>
+              </div>
+            </article>
+            <article class="feature reveal">
+              <i data-lucide="music-2"></i>
+              <div>
+                <h3 data-i18n="activities.culture.title">เวทีวัฒนธรรมอุดรธานี</h3>
+                <p data-i18n="activities.culture.copy">การแสดง ดนตรี อาหาร และงานหัตถกรรมที่สะท้อนเสน่ห์ของอีสานในบรรยากาศงานนานาชาติ</p>
+              </div>
+            </article>
+            <article class="feature reveal">
+              <i data-lucide="lightbulb"></i>
+              <div>
+                <h3 data-i18n="activities.future.title">นิทรรศการเมืองสีเขียว</h3>
+                <p data-i18n="activities.future.copy">เรียนรู้เกษตรอัจฉริยะ พลังงานสะอาด และเทคโนโลยีที่ช่วยให้เมืองเติบโตไปพร้อมธรรมชาติ</p>
+              </div>
+            </article>
+            <article class="feature reveal">
+              <i data-lucide="camera"></i>
+              <div>
+                <h3 data-i18n="activities.photo.title">จุดชมวิวและถ่ายภาพ</h3>
+                <p data-i18n="activities.photo.copy">แลนด์มาร์กสวนบัว ทางเดินริมน้ำ และมุมพักผ่อนที่เหมาะสำหรับครอบครัวและนักท่องเที่ยว</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="zones" class="section zones-section">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="zones.eyebrow">Exhibition Zones</p>
+            <h2 data-i18n="zones.title">โซนจัดแสดงที่ออกแบบให้เดินง่ายและน่าค้นหา</h2>
+          </div>
+          <div class="zone-grid">
+            <article class="zone-card reveal">
+              <i data-lucide="flower-2"></i>
+              <h3 data-i18n="zones.lotus.title">สวนบัวและพรรณไม้น้ำ</h3>
+              <p data-i18n="zones.lotus.copy">พื้นที่เล่าเรื่องความงามของหนองแดผ่านบัว พืชน้ำ และระบบนิเวศชุ่มน้ำ</p>
+            </article>
+            <article class="zone-card reveal">
+              <i data-lucide="flower"></i>
+              <h3 data-i18n="zones.tropical.title">สวนไม้ดอกเมืองร้อน</h3>
+              <p data-i18n="zones.tropical.copy">กล้วยไม้ ไม้ประดับ และสีสันของดอกไม้เมืองร้อนในบรรยากาศสดชื่น</p>
+            </article>
+            <article class="zone-card reveal">
+              <i data-lucide="globe-2"></i>
+              <h3 data-i18n="zones.international.title">สวนจากนานาชาติ</h3>
+              <p data-i18n="zones.international.copy">มุมมองพืชสวนจากหลายประเทศ เชื่อมวัฒนธรรมผ่านงานออกแบบภูมิทัศน์</p>
+            </article>
+            <article class="zone-card reveal">
+              <i data-lucide="badge-check"></i>
+              <h3 data-i18n="zones.market.title">ตลาดสีเขียวชุมชน</h3>
+              <p data-i18n="zones.market.copy">ผลิตภัณฑ์ท้องถิ่น อาหารสร้างสรรค์ และไอเดียเศรษฐกิจสีเขียวจากชุมชน</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="map" class="section map-section">
+          <div class="site-visual reveal">
+            <img src="./assets/udon-expo-hero.png" alt="Illustrated wetland garden for Udon Thani Expo 2026" />
+          </div>
+          <div class="site-copy">
+            <p class="eyebrow" data-i18n="map.eyebrow">Location & Map</p>
+            <h2 data-i18n="map.title">พื้นที่ชุ่มน้ำหนองแด จังหวัดอุดรธานี</h2>
+            <p data-i18n="map.copy">
+              พื้นที่จัดงานตั้งอยู่ที่ตำบลกุดสระ อำเภอเมืองอุดรธานี เป็นพื้นที่ธรรมชาติที่เหมาะกับการนำเสนอความสัมพันธ์ระหว่างน้ำ พืช และเมืองอย่างชัดเจน
+            </p>
+            <div class="site-stats">
+              <div><strong>164.8</strong><span data-i18n="map.hectares">เฮกตาร์พื้นที่จัดงาน</span></div>
+              <div><strong>3</strong><span data-i18n="map.pillars">แกนหลักของธีม</span></div>
+              <div><strong>2026</strong><span data-i18n="map.year">ปีแห่งการเปิดงาน</span></div>
+            </div>
+            <a class="map-link" href="https://www.google.com/maps/place/อ่างเก็บน้ำหนองแด/@17.4666423,102.8009148,14.21z" target="_blank" rel="noreferrer">
+              <i data-lucide="map-pin"></i>
+              <span data-i18n="map.open">เปิดแผนที่หนองแด</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section visit-section">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="visit.eyebrow">Visitor Flow</p>
+            <h2 data-i18n="visit.title">ตัวอย่างเส้นทางเดินชมแบบครึ่งวัน</h2>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <span>01</span>
+              <h3 data-i18n="visit.step1.title">เริ่มที่สวนหลัก</h3>
+              <p data-i18n="visit.step1.copy">ชมภาพรวมงาน ถ่ายภาพกับแลนด์มาร์ก และทำความเข้าใจแนวคิดสวน น้ำ และชีวิตเมืองสีเขียว</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span>02</span>
+              <h3 data-i18n="visit.step2.title">เดินเลียบพื้นที่ชุ่มน้ำ</h3>
+              <p data-i18n="visit.step2.copy">สัมผัสสวนบัว พรรณไม้น้ำ และเส้นทางธรรมชาติที่จัดวางให้เดินสบาย</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span>03</span>
+              <h3 data-i18n="visit.step3.title">ปิดท้ายด้วยตลาดสีเขียว</h3>
+              <p data-i18n="visit.step3.copy">เลือกชิมอาหาร ชมผลิตภัณฑ์ชุมชน และเก็บแรงบันดาลใจเรื่องความยั่งยืนกลับบ้าน</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="news" class="section news-section">
+          <div class="section-heading align-left">
+            <p class="eyebrow" data-i18n="news.eyebrow">News & Updates</p>
+            <h2 data-i18n="news.title">ข่าวประชาสัมพันธ์</h2>
+          </div>
+          <div class="news-grid">
+            <article class="news-card reveal">
+              <span data-i18n="news.badge1">ประกาศ</span>
+              <h3 data-i18n="news.item1.title">เตรียมพบกับมหกรรมพืชสวนระดับนานาชาติที่อุดรธานี</h3>
+              <p data-i18n="news.item1.copy">ติดตามข้อมูลการเดินทาง โซนจัดแสดง และกิจกรรมเด่นได้ที่ช่องทางประชาสัมพันธ์ของโครงการ</p>
+            </article>
+            <article class="news-card reveal">
+              <span data-i18n="news.badge2">กิจกรรม</span>
+              <h3 data-i18n="news.item2.title">เปิดพื้นที่ให้ชุมชนร่วมเล่าเรื่องเมืองสีเขียว</h3>
+              <p data-i18n="news.item2.copy">ภายในงานมีพื้นที่สำหรับสินค้า อาหาร และงานสร้างสรรค์ที่สะท้อนตัวตนของอุดรธานี</p>
+            </article>
+            <article class="news-card reveal">
+              <span data-i18n="news.badge3">ผู้เข้าชม</span>
+              <h3 data-i18n="news.item3.title">แนะนำการวางแผนเที่ยวล่วงหน้า</h3>
+              <p data-i18n="news.item3.copy">เลือกช่วงเวลาเดินชม เตรียมเส้นทาง และเผื่อเวลาสำหรับโซนสวนริมน้ำซึ่งเป็นไฮไลต์สำคัญ</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="contact" class="final-cta">
+          <div>
+            <p class="eyebrow" data-i18n="cta.eyebrow">Udon Thani 2026</p>
+            <h2 data-i18n="cta.title">งานใหญ่ระดับประเทศ ที่ชวนทุกคนกลับมาใกล้ธรรมชาติอีกครั้ง</h2>
+          </div>
+          <a class="primary-action" href="https://udonthaniexpo2026.com/" target="_blank" rel="noreferrer">
+            <i data-lucide="external-link"></i>
+            <span data-i18n="cta.official">ไปยังเว็บทางการ</span>
+          </a>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-brand">
+          <span class="brand-mark"><i data-lucide="sprout"></i></span>
+          <p data-i18n="footer.note">เว็บไซต์ตัวอย่างสำหรับประชาสัมพันธ์โครงการมหกรรมพืชสวนโลก อุดรธานี 2569</p>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:interhort@doa.go.th"><i data-lucide="mail"></i><span>interhort@doa.go.th</span></a>
+          <a href="https://udonthaniexpo2026.com/" target="_blank" rel="noreferrer"><i data-lucide="globe"></i><span>udonthaniexpo2026.com</span></a>
+          <a href="#top"><i data-lucide="arrow-up"></i><span data-i18n="footer.top">กลับขึ้นด้านบน</span></a>
+        </div>
+        <div class="social-links" aria-label="Social links">
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><i data-lucide="thumbs-up"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><i data-lucide="camera"></i></a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube"><i data-lucide="play-circle"></i></a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
