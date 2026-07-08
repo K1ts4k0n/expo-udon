@@ -1,6 +1,11 @@
 <template>
   <main id="top" class="experience-page" :lang="page.langCode">
     <div ref="cursorRef" class="cursor-glow" />
+    <div ref="leafTrailRef" class="leaf-trail" aria-hidden="true" />
+    <div ref="leafCursorRef" class="leaf-cursor" aria-hidden="true">
+      <span class="leaf-cursor__blade" />
+      <span class="leaf-cursor__spark" />
+    </div>
     <ClientOnly>
       <BotanicalScene />
     </ClientOnly>
@@ -46,6 +51,31 @@
       </div>
     </section>
 
+    <section class="spectacle-section section-panel" aria-labelledby="spectacle-title">
+      <div class="spectacle-copy" data-reveal>
+        <p class="eyebrow">{{ page.spectacle.eyebrow }}</p>
+        <h2 id="spectacle-title">{{ page.spectacle.title }}</h2>
+        <p>{{ page.spectacle.text }}</p>
+      </div>
+
+      <div class="spectacle-stage" data-reveal>
+        <button
+          v-for="image in page.spectacle.images"
+          :key="image.src"
+          class="spectacle-frame is-clickable-media"
+          type="button"
+          :aria-label="`${page.gallery.openLabel}: ${image.title}`"
+          @click="openLightbox(image)"
+        >
+          <img :src="image.src" :alt="image.alt" loading="lazy" />
+          <span>{{ image.caption }}</span>
+        </button>
+        <div class="spectacle-orbit" aria-hidden="true">
+          <span v-for="dot in 10" :key="dot" />
+        </div>
+      </div>
+    </section>
+
     <section id="about" class="chapter section-panel story-grid">
       <div class="chapter__intro" data-reveal>
         <p class="eyebrow">{{ page.about.eyebrow }}</p>
@@ -84,9 +114,11 @@
             <img :src="zone.image" :alt="zone.imageAlt" loading="lazy" />
             <span class="image-expand-hint">{{ page.zones.openLabel }}</span>
           </figure>
-          <p class="zone-card__number">{{ zone.number }}</p>
-          <h3>{{ zone.title }}</h3>
-          <p>{{ zone.text }}</p>
+          <div class="zone-card__content">
+            <p class="zone-card__number">{{ zone.number }}</p>
+            <h3>{{ zone.title }}</h3>
+            <p>{{ zone.text }}</p>
+          </div>
         </TiltCard>
       </div>
     </section>
@@ -255,6 +287,54 @@
       </div>
     </section>
 
+    <section id="aboutme" class="chapter section-panel aboutme-section" aria-labelledby="aboutme-title">
+      <div class="aboutme-heading" data-reveal>
+        <p class="eyebrow">{{ page.aboutMe.eyebrow }}</p>
+        <h2 id="aboutme-title">{{ page.aboutMe.title }}</h2>
+      </div>
+
+      <div class="aboutme-layout">
+        <article class="aboutme-card aboutme-profile" data-reveal>
+          <div class="aboutme-avatar" aria-hidden="true">{{ page.aboutMe.initials }}</div>
+          <div>
+            <span>{{ page.aboutMe.profileLabel }}</span>
+            <h3>{{ page.aboutMe.nameTh }}</h3>
+            <p>{{ page.aboutMe.nameEn }}</p>
+          </div>
+        </article>
+
+        <article class="aboutme-card aboutme-details" data-reveal>
+          <h3>{{ page.aboutMe.personalTitle }}</h3>
+          <dl>
+            <template v-for="item in page.aboutMe.personal" :key="item.label">
+              <dt>{{ item.label }}</dt>
+              <dd>{{ item.value }}</dd>
+            </template>
+          </dl>
+        </article>
+
+        <article class="aboutme-card aboutme-skills" data-reveal>
+          <h3>{{ page.aboutMe.skillsTitle }}</h3>
+          <p><strong>{{ page.aboutMe.interestLabel }}</strong> {{ page.aboutMe.interests }}</p>
+          <p><strong>{{ page.aboutMe.skillLabel }}</strong> {{ page.aboutMe.skills }}</p>
+          <div class="aboutme-tags">
+            <span v-for="skill in page.aboutMe.skillTags" :key="skill">{{ skill }}</span>
+          </div>
+        </article>
+
+        <article class="aboutme-card aboutme-education" data-reveal>
+          <h3>{{ page.aboutMe.educationTitle }}</h3>
+          <div class="education-list">
+            <div v-for="item in page.aboutMe.education" :key="item.title">
+              <strong>{{ item.title }}</strong>
+              <span>{{ item.school }}</span>
+              <small v-if="item.detail">{{ item.detail }}</small>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <footer id="contact" class="premium-footer">
       <div>
         <p class="eyebrow">{{ page.footer.eyebrow }}</p>
@@ -306,6 +386,8 @@ const languages: Array<{ code: Locale; label: string }> = [
 
 const locale = ref<Locale>("th")
 const cursorRef = ref<HTMLElement | null>(null)
+const leafCursorRef = ref<HTMLElement | null>(null)
+const leafTrailRef = ref<HTMLElement | null>(null)
 const timelineLineRef = ref<HTMLElement | null>(null)
 const lightboxImage = ref<LightboxImage | null>(null)
 const currentTime = ref(Date.now())
@@ -314,8 +396,37 @@ let countdownTimer: ReturnType<typeof setInterval> | null = null
 const publicBase = useRuntimeConfig().app.baseURL.replace(/\/$/, "")
 const publicAsset = (path: string) => `${publicBase}${path}`
 
+const playLanguageBloom = (label: string, glyphs: string[]) => {
+  if (!import.meta.client) return
+  document.querySelectorAll(".language-bloom.is-dom-bloom").forEach((element) => element.remove())
+  const bloom = document.createElement("div")
+  bloom.className = "language-bloom is-dom-bloom"
+  bloom.setAttribute("aria-hidden", "true")
+
+  const ring = document.createElement("span")
+  ring.className = "language-bloom__ring"
+  bloom.appendChild(ring)
+
+  const strong = document.createElement("strong")
+  strong.textContent = label
+  bloom.appendChild(strong)
+
+  glyphs.forEach((glyph) => {
+    const span = document.createElement("span")
+    span.className = "language-bloom__glyph"
+    span.textContent = glyph
+    bloom.appendChild(span)
+  })
+
+  document.body.appendChild(bloom)
+  window.setTimeout(() => bloom.remove(), 980)
+}
+
 const setLanguage = (code: Locale) => {
   locale.value = code
+  const activeLanguage = languages.find((language) => language.code === code)
+  const glyphs = code === "th" ? ["ธรรมชาติ", "บัว", "อุดร"] : code === "en" ? ["Nature", "Bloom", "Udon"] : ["自然", "莲花", "乌隆"]
+  playLanguageBloom(activeLanguage?.label ?? code.toUpperCase(), glyphs)
   requestAnimationFrame(() => {
     window.dispatchEvent(new Event("resize"))
   })
@@ -353,6 +464,7 @@ const pages = {
       { href: "#gallery", label: "แกลเลอรี" },
       { href: "#location", label: "การเดินทาง" },
       { href: "#news", label: "ข่าวสาร" },
+      { href: "#aboutme", label: "About Me" },
       { href: "#contact", label: "ติดต่อ" }
     ],
     hero: {
@@ -373,6 +485,35 @@ const pages = {
       title: "นับถอยหลังสู่มหกรรมพืชสวนโลก",
       dates: "1 พฤศจิกายน 2569 - 14 มีนาคม 2570",
       units: { days: "Day", hours: "Hour", minutes: "Minute", seconds: "Second" }
+    },
+    spectacle: {
+      eyebrow: "Cinematic Garden Journey",
+      title: "ภาพเล่าเรื่องของสวนพืชสวนโลกแบบเต็มตา",
+      text:
+        "วางภาพสำคัญของงานให้เหมือนฉากนิทรรศการกลางคืน มีชั้นภาพ แสงสะท้อน และจังหวะการลอยตัว เพื่อให้เว็บรู้สึกเหมือนกำลังเดินเข้าสู่สวนพืชสวนโลกจริง ๆ",
+      images: [
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/location/point1.webp",
+          alt: "Visitor Center ภายในพื้นที่งาน",
+          caption: "Arrival",
+          title: "Visitor Center",
+          text: "จุดเริ่มต้นของประสบการณ์"
+        },
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/location/point6.webp",
+          alt: "เรือนกระจกและพื้นที่นวัตกรรมพืชสวน",
+          caption: "Greenhouse",
+          title: "Agricultural Innovation",
+          text: "เรือนกระจกพืชสวนและนวัตกรรมเกษตร"
+        },
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/city/city6.webp",
+          alt: "ทะเลบัวแดง กุมภวาปี",
+          caption: "Nature",
+          title: "Red Lotus Sea",
+          text: "แรงบันดาลใจจากเมืองแห่งดอกบัว"
+        }
+      ]
     },
     about: {
       eyebrow: "Experience Nature, Embrace Sustainability",
@@ -397,6 +538,33 @@ const pages = {
         text: "นำเสนอศักยภาพพืชสวนไทย ความรู้ด้านพืชสวน เทคโนโลยีเกษตรสมัยใหม่ และแรงบันดาลใจจากความหลากหลายของธรรมชาติ"
       }
     ],
+    aboutMe: {
+      eyebrow: "About Me",
+      title: "ข้อมูลส่วนตัว",
+      initials: "KS",
+      profileLabel: "Student Profile",
+      nameTh: "กฤษกร สาระขันธ์",
+      nameEn: "Kitsakon Sarakhan",
+      personalTitle: "ข้อมูลส่วนตัว",
+      personal: [
+        { label: "รหัสนักศึกษา", value: "66040233104" },
+        { label: "มหาวิทยาลัย", value: "มหาวิทยาลัยราชภัฏอุดรธานี" },
+        { label: "สาขา", value: "IT คณะวิทยาศาสตร์ (ปี 3)" }
+      ],
+      skillsTitle: "ทักษะและความสนใจ",
+      interestLabel: "ความสนใจ:",
+      interests: "React, Node.js, Java, JavaScript",
+      skillLabel: "ทักษะ:",
+      skills: "HTML, CSS, Python, Java",
+      skillTags: ["React", "Node.js", "Java", "JavaScript", "Python", "HTML/CSS"],
+      educationTitle: "ประวัติการศึกษา",
+      education: [
+        { title: "ปริญญาตรี (ปัจจุบัน)", school: "มหาวิทยาลัยราชภัฏอุดรธานี", detail: "สาขา IT คณะวิทยาศาสตร์" },
+        { title: "ปวช.", school: "วิทยาลัยเทคนิคอุดรธานี", detail: "" },
+        { title: "มัธยมต้น", school: "โรงเรียนประจักษ์ศิลปาคาร", detail: "" },
+        { title: "ประถมศึกษา", school: "โรงเรียนอุดรคริสเตียนวิทยา", detail: "" }
+      ]
+    },
     zones: {
       eyebrow: "Exhibition Zones",
       title: "โซนสำคัญภายในงาน",
@@ -666,6 +834,7 @@ const pages = {
       { href: "#gallery", label: "Gallery" },
       { href: "#location", label: "Location" },
       { href: "#news", label: "News" },
+      { href: "#aboutme", label: "About Me" },
       { href: "#contact", label: "Contact" }
     ],
     hero: {
@@ -686,6 +855,35 @@ const pages = {
       title: "Countdown to the World Horticultural Expo",
       dates: "1 November 2026 - 14 March 2027",
       units: { days: "Day", hours: "Hour", minutes: "Minute", seconds: "Second" }
+    },
+    spectacle: {
+      eyebrow: "Cinematic Garden Journey",
+      title: "A Full-Screen Visual Story of the Expo",
+      text:
+        "Signature images are staged like a night exhibition, with layered depth, reflected light, and floating motion so the site feels like walking into the garden before the event begins.",
+      images: [
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/location/point1.webp",
+          alt: "Visitor Center at the expo site",
+          caption: "Arrival",
+          title: "Visitor Center",
+          text: "The first welcome moment"
+        },
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/location/point6.webp",
+          alt: "Greenhouse and horticultural innovation area",
+          caption: "Greenhouse",
+          title: "Agricultural Innovation",
+          text: "Botanical glasshouse and agricultural innovation"
+        },
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/city/city6.webp",
+          alt: "Red Lotus Sea",
+          caption: "Nature",
+          title: "Red Lotus Sea",
+          text: "Inspired by Udon Thani's lotus landscape"
+        }
+      ]
     },
     about: {
       eyebrow: "Experience Nature, Embrace Sustainability",
@@ -710,6 +908,33 @@ const pages = {
         text: "The exhibition highlights Thai horticultural potential, modern agriculture, botanical knowledge, and inspiration from natural diversity."
       }
     ],
+    aboutMe: {
+      eyebrow: "About Me",
+      title: "Student Profile",
+      initials: "KS",
+      profileLabel: "Student Profile",
+      nameTh: "กฤษกร สาระขันธ์",
+      nameEn: "Kitsakon Sarakhan",
+      personalTitle: "Personal Information",
+      personal: [
+        { label: "Student ID", value: "66040233104" },
+        { label: "University", value: "Udon Thani Rajabhat University" },
+        { label: "Major", value: "IT, Faculty of Science (Year 3)" }
+      ],
+      skillsTitle: "Skills and Interests",
+      interestLabel: "Interests:",
+      interests: "React, Node.js, Java, JavaScript",
+      skillLabel: "Skills:",
+      skills: "HTML, CSS, Python, Java",
+      skillTags: ["React", "Node.js", "Java", "JavaScript", "Python", "HTML/CSS"],
+      educationTitle: "Education",
+      education: [
+        { title: "Bachelor's Degree (Current)", school: "Udon Thani Rajabhat University", detail: "IT, Faculty of Science" },
+        { title: "Vocational Certificate", school: "Udon Thani Technical College", detail: "" },
+        { title: "Lower Secondary", school: "Prachaksinlapakhan School", detail: "" },
+        { title: "Primary School", school: "Udon Christian Wittaya School", detail: "" }
+      ]
+    },
     zones: {
       eyebrow: "Exhibition Zones",
       title: "Signature Zones of the Expo",
@@ -979,6 +1204,7 @@ const pages = {
       { href: "#gallery", label: "画廊" },
       { href: "#location", label: "交通" },
       { href: "#news", label: "新闻" },
+      { href: "#aboutme", label: "About Me" },
       { href: "#contact", label: "联系" }
     ],
     hero: {
@@ -998,6 +1224,35 @@ const pages = {
       title: "世界园艺博览会倒计时",
       dates: "2026年11月1日 - 2027年3月14日",
       units: { days: "Day", hours: "Hour", minutes: "Minute", seconds: "Second" }
+    },
+    spectacle: {
+      eyebrow: "Cinematic Garden Journey",
+      title: "以影像展开的世界园艺花园",
+      text:
+        "把展会的重要画面组合成夜间展览般的视觉场景，通过层次、反射光与漂浮动势，让网站像一次提前进入花园的沉浸体验。",
+      images: [
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/location/point1.webp",
+          alt: "展会游客中心",
+          caption: "Arrival",
+          title: "Visitor Center",
+          text: "旅程的迎宾起点"
+        },
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/location/point6.webp",
+          alt: "温室与园艺创新区域",
+          caption: "Greenhouse",
+          title: "Agricultural Innovation",
+          text: "植物温室与农业创新"
+        },
+        {
+          src: "https://udonthaniexpo2026.com/assets/frontend/images/city/city6.webp",
+          alt: "红莲湖",
+          caption: "Nature",
+          title: "Red Lotus Sea",
+          text: "来自乌隆他尼莲花景观的灵感"
+        }
+      ]
     },
     about: {
       eyebrow: "Experience Nature, Embrace Sustainability",
@@ -1022,6 +1277,33 @@ const pages = {
         text: "展会展示泰国园艺潜力、现代农业、植物知识，以及来自自然多样性的灵感。"
       }
     ],
+    aboutMe: {
+      eyebrow: "About Me",
+      title: "学生资料",
+      initials: "KS",
+      profileLabel: "Student Profile",
+      nameTh: "กฤษกร สาระขันธ์",
+      nameEn: "Kitsakon Sarakhan",
+      personalTitle: "个人信息",
+      personal: [
+        { label: "学号", value: "66040233104" },
+        { label: "大学", value: "Udon Thani Rajabhat University" },
+        { label: "专业", value: "IT，科学学院（三年级）" }
+      ],
+      skillsTitle: "技能与兴趣",
+      interestLabel: "兴趣：",
+      interests: "React, Node.js, Java, JavaScript",
+      skillLabel: "技能：",
+      skills: "HTML, CSS, Python, Java",
+      skillTags: ["React", "Node.js", "Java", "JavaScript", "Python", "HTML/CSS"],
+      educationTitle: "教育经历",
+      education: [
+        { title: "本科（目前）", school: "Udon Thani Rajabhat University", detail: "IT，科学学院" },
+        { title: "职业证书", school: "Udon Thani Technical College", detail: "" },
+        { title: "初中", school: "Prachaksinlapakhan School", detail: "" },
+        { title: "小学", school: "Udon Christian Wittaya School", detail: "" }
+      ]
+    },
     zones: {
       eyebrow: "Exhibition Zones",
       title: "博览会重点展区",
@@ -1362,10 +1644,62 @@ onMounted(async () => {
     if (lineTween.scrollTrigger) localTriggers.push(lineTween.scrollTrigger)
   }
 
-  const onMouseMove = (event: MouseEvent) => {
-    if (!cursorRef.value) return
-    cursorRef.value.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`
+  gsap.utils.toArray<HTMLElement>(".spectacle-frame").forEach((frameItem, index) => {
+    const tween = gsap.fromTo(
+      frameItem,
+      { autoAlpha: 0, y: 90, rotate: index === 1 ? 5 : -5, scale: 0.82 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        rotate: index === 1 ? -2 : 2,
+        scale: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".spectacle-section",
+          start: "top 78%",
+          end: "center 45%",
+          scrub: 0.9
+        }
+      }
+    )
+    if (tween.scrollTrigger) localTriggers.push(tween.scrollTrigger)
+  })
+
+  let cursorFrame = 0
+  let cursorX = -window.innerWidth
+  let cursorY = -window.innerHeight
+  let lastLeafTrail = 0
+  const canUseLeafCursor = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  const syncCursor = () => {
+    cursorFrame = 0
+    if (cursorRef.value) cursorRef.value.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`
+    if (leafCursorRef.value) {
+      leafCursorRef.value.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) rotate(${Math.sin(cursorX * 0.01) * 14 - 22}deg)`
+    }
   }
+  const spawnLeafTrail = () => {
+    if (!leafTrailRef.value || !canUseLeafCursor) return
+    const leaf = document.createElement("span")
+    leaf.className = "leaf-trail__item"
+    leaf.style.left = `${cursorX}px`
+    leaf.style.top = `${cursorY}px`
+    leaf.style.setProperty("--leaf-rotate", `${Math.random() * 110 - 55}deg`)
+    leaf.style.setProperty("--leaf-drift", `${Math.random() * 90 - 45}px`)
+    leafTrailRef.value.appendChild(leaf)
+    window.setTimeout(() => leaf.remove(), 1050)
+  }
+  const onMouseMove = (event: MouseEvent) => {
+    cursorX = event.clientX
+    cursorY = event.clientY
+    const now = performance.now()
+    if (now - lastLeafTrail > 58) {
+      lastLeafTrail = now
+      spawnLeafTrail()
+    }
+    if (cursorFrame) return
+    cursorFrame = requestAnimationFrame(syncCursor)
+  }
+  if (canUseLeafCursor) document.documentElement.classList.add("has-leaf-cursor")
   window.addEventListener("mousemove", onMouseMove, { passive: true })
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -1376,6 +1710,9 @@ onMounted(async () => {
   cleanupPageAnimations = () => {
     window.removeEventListener("mousemove", onMouseMove)
     window.removeEventListener("keydown", onKeyDown)
+    document.documentElement.classList.remove("has-leaf-cursor")
+    if (cursorFrame) cancelAnimationFrame(cursorFrame)
+    leafTrailRef.value?.replaceChildren()
     localTriggers.forEach((trigger) => trigger.kill())
   }
 })

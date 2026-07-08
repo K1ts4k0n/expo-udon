@@ -17,10 +17,91 @@ let frame = 0
 let cleanupScroll: (() => void) | null = null
 const cleanupFns: Array<() => void> = []
 
+type SceneQuality = ReturnType<typeof getSceneQuality>
+
+function getSceneQuality() {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+  if (prefersReducedMotion) {
+    return {
+      antialias: false,
+      pixelRatio: 1,
+      frameInterval: 1000 / 34,
+      waterSegments: 64,
+      domeSegments: 26,
+      domeRings: 12,
+      roundSegments: 56,
+      smallRoundSegments: 24,
+      ringSegments: 72,
+      torusSegments: 90,
+      petalSegments: 42,
+      petalWidthSegments: 14,
+      innerPetalSegments: 36,
+      innerPetalWidthSegments: 12,
+      driftPetalSegments: 18,
+      driftPetalWidthSegments: 7,
+      coreDetail: 3,
+      smallSphereSegments: 16,
+      smallSphereRings: 8,
+      depthLeaves: 24,
+      reeds: 18,
+      mistSheets: 6,
+      glowingFlowers: 72,
+      bloomPollen: 300,
+      driftingPetals: 22,
+      butterflies: 14,
+      particles: 820,
+      fireflies: 220,
+      heroFireflies: 96,
+      glowPetalSegments: 18,
+      glowCircleSegments: 20,
+      glowHaloSegments: 32,
+      wingSegments: 18
+    }
+  }
+
+  return {
+    antialias: true,
+    pixelRatio: 1.55,
+    frameInterval: 0,
+    waterSegments: 124,
+    domeSegments: 44,
+    domeRings: 18,
+    roundSegments: 104,
+    smallRoundSegments: 34,
+    ringSegments: 160,
+    torusSegments: 160,
+    petalSegments: 78,
+    petalWidthSegments: 30,
+    innerPetalSegments: 72,
+    innerPetalWidthSegments: 24,
+    driftPetalSegments: 26,
+    driftPetalWidthSegments: 10,
+    coreDetail: 4,
+    smallSphereSegments: 24,
+    smallSphereRings: 12,
+    depthLeaves: 42,
+    reeds: 30,
+    mistSheets: 12,
+    glowingFlowers: 136,
+    bloomPollen: 680,
+    driftingPetals: 42,
+    butterflies: 26,
+    particles: 1800,
+    fireflies: 440,
+    heroFireflies: 190,
+    glowPetalSegments: 28,
+    glowCircleSegments: 28,
+    glowHaloSegments: 46,
+    wingSegments: 28
+  }
+}
+
 onMounted(async () => {
   const canvas = canvasRef.value
   const wrap = wrapRef.value
   if (!canvas || !wrap) return
+  const quality = getSceneQuality()
 
   const { gsap, ScrollTrigger } = await import("gsap/all")
   gsap.registerPlugin(ScrollTrigger)
@@ -33,12 +114,12 @@ onMounted(async () => {
 
   renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: quality.antialias,
     alpha: false,
     powerPreference: "high-performance"
   })
   renderer.setClearColor(0x041811, 1)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.45))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality.pixelRatio))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.18
@@ -74,12 +155,12 @@ onMounted(async () => {
     opacity: 0.2,
     wireframe: true
   })
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(2.65, 42, 18, 0, Math.PI * 2, 0, Math.PI / 2), domeMaterial)
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(2.65, quality.domeSegments, quality.domeRings, 0, Math.PI * 2, 0, Math.PI / 2), domeMaterial)
   dome.rotation.x = Math.PI
   domeGroup.add(dome)
 
   const domeGlow = new THREE.Mesh(
-    new THREE.CircleGeometry(2.7, 96),
+    new THREE.CircleGeometry(2.7, quality.roundSegments),
     new THREE.MeshBasicMaterial({
       color: 0xdff8e8,
       transparent: true,
@@ -111,7 +192,7 @@ onMounted(async () => {
     side: THREE.DoubleSide
   })
   for (let i = 0; i < 4; i += 1) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.8 + i * 0.62, 0.01, 10, 160), architectureMaterial.clone())
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.8 + i * 0.62, 0.01, 8, quality.torusSegments), architectureMaterial.clone())
     ring.rotation.set(Math.PI / 2.25 + i * 0.04, 0.18 * i, i * 0.22)
     ring.position.y = i * 0.12
     architecture.add(ring)
@@ -144,7 +225,7 @@ onMounted(async () => {
     depthWrite: false,
     side: THREE.DoubleSide
   })
-  for (let i = 0; i < 38; i += 1) {
+  for (let i = 0; i < quality.depthLeaves; i += 1) {
     const layer = i % 4
     const leaf = new THREE.Mesh(leafBladeGeometry, layer >= 2 ? foregroundLeafMaterial.clone() : backgroundLeafMaterial.clone())
     const baseX = (Math.random() - 0.5) * (layer === 3 ? 15 : 18)
@@ -174,7 +255,7 @@ onMounted(async () => {
     depthWrite: false,
     side: THREE.DoubleSide
   })
-  for (let i = 0; i < 28; i += 1) {
+  for (let i = 0; i < quality.reeds; i += 1) {
     const reed = new THREE.Group()
     const height = 0.65 + Math.random() * 1.55
     const stemMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.018, height, 8), reedStemMaterial)
@@ -197,13 +278,13 @@ onMounted(async () => {
   }
 
   const mistSheets: THREE.Mesh[] = []
-  for (let i = 0; i < 10; i += 1) {
+  for (let i = 0; i < quality.mistSheets; i += 1) {
     const mist = createMistSheet(i)
     mistSheets.push(mist)
     scene.add(mist)
   }
 
-  const waterGeometry = new THREE.PlaneGeometry(34, 34, 150, 150)
+  const waterGeometry = new THREE.PlaneGeometry(34, 34, quality.waterSegments, quality.waterSegments)
   const waterMaterial = new THREE.MeshPhysicalMaterial({
     color: 0x134f42,
     roughness: 0.1,
@@ -218,7 +299,7 @@ onMounted(async () => {
   scene.add(water)
 
   const reflection = new THREE.Mesh(
-    new THREE.CircleGeometry(2.7, 96),
+    new THREE.CircleGeometry(2.7, quality.roundSegments),
     new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
@@ -232,7 +313,7 @@ onMounted(async () => {
   scene.add(reflection)
 
   const completionRipple = new THREE.Mesh(
-    new THREE.RingGeometry(0.95, 0.98, 160),
+    new THREE.RingGeometry(0.95, 0.98, quality.ringSegments),
     new THREE.MeshBasicMaterial({
       color: 0xf8d67a,
       transparent: true,
@@ -249,7 +330,7 @@ onMounted(async () => {
   const openingRings: THREE.Mesh[] = []
   for (let i = 0; i < 3; i += 1) {
     const ring = new THREE.Mesh(
-      new THREE.RingGeometry(1.2 + i * 0.82, 1.23 + i * 0.82, 180),
+      new THREE.RingGeometry(1.2 + i * 0.82, 1.23 + i * 0.82, quality.ringSegments),
       new THREE.MeshBasicMaterial({
         color: i === 1 ? 0xffd879 : 0x83ffc2,
         transparent: true,
@@ -338,9 +419,9 @@ onMounted(async () => {
     sheenColor: new THREE.Color(0xfff0c8),
     side: THREE.DoubleSide
   })
-  const petalGeo = createPetalGeometry(1.56, 0.52, 0.22, 78, 30, 0xff92c6, 0xfff1d0)
-  const petalAccentGeo = createPetalGeometry(1.28, 0.46, 0.27, 76, 28, 0xff6faf, 0xffffc8)
-  const petalInnerGeo = createPetalGeometry(0.98, 0.34, 0.33, 72, 24, 0xffdf9a, 0xffffff)
+  const petalGeo = createPetalGeometry(1.56, 0.52, 0.22, quality.petalSegments, quality.petalWidthSegments, 0xff92c6, 0xfff1d0)
+  const petalAccentGeo = createPetalGeometry(1.28, 0.46, 0.27, quality.petalSegments, quality.petalWidthSegments, 0xff6faf, 0xffffc8)
+  const petalInnerGeo = createPetalGeometry(0.98, 0.34, 0.33, quality.innerPetalSegments, quality.innerPetalWidthSegments, 0xffdf9a, 0xffffff)
   const petals: THREE.Mesh[] = []
 
   for (let ring = 0; ring < 4; ring += 1) {
@@ -361,7 +442,7 @@ onMounted(async () => {
   }
 
   const halo = new THREE.Mesh(
-    new THREE.RingGeometry(1.65, 2.55, 160),
+    new THREE.RingGeometry(1.65, 2.55, quality.ringSegments),
     new THREE.MeshBasicMaterial({
       color: 0xff8fc4,
       transparent: true,
@@ -376,7 +457,7 @@ onMounted(async () => {
   flower.add(halo)
 
   const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.55, 4),
+    new THREE.IcosahedronGeometry(0.55, quality.coreDetail),
     new THREE.MeshPhysicalMaterial({
       color: 0xffe05f,
       emissive: 0xffc456,
@@ -390,7 +471,7 @@ onMounted(async () => {
   flower.add(core)
 
   const coreAura = new THREE.Mesh(
-    new THREE.SphereGeometry(0.95, 40, 20),
+    new THREE.SphereGeometry(0.95, quality.domeSegments, quality.domeRings),
     new THREE.MeshBasicMaterial({
       color: 0xf8d67a,
       transparent: true,
@@ -497,11 +578,11 @@ onMounted(async () => {
   ]
   companionLotuses.forEach((lotus) => scene.add(lotus.group))
 
-  const glowingFlowers = Array.from({ length: 132 }, (_, index) => createGlowingFlower(index))
+  const glowingFlowers = Array.from({ length: quality.glowingFlowers }, (_, index) => createGlowingFlower(index, quality))
   glowingFlowers.forEach((glowFlower) => scene.add(glowFlower.group))
 
   const bloomPollenGeometry = new THREE.BufferGeometry()
-  const bloomPollenCount = 640
+  const bloomPollenCount = quality.bloomPollen
   const bloomPollenPositions = new Float32Array(bloomPollenCount * 3)
   const bloomPollenSeeds = new Float32Array(bloomPollenCount)
   for (let i = 0; i < bloomPollenCount; i += 1) {
@@ -526,7 +607,7 @@ onMounted(async () => {
   flower.add(bloomPollen)
 
   const driftingPetals: THREE.Mesh[] = []
-  const driftingPetalGeo = createPetalGeometry(0.52, 0.2, 0.12, 26, 10, 0xf4a6c8, 0xfff4e8)
+  const driftingPetalGeo = createPetalGeometry(0.52, 0.2, 0.12, quality.driftPetalSegments, quality.driftPetalWidthSegments, 0xf4a6c8, 0xfff4e8)
   const driftingPetalMaterial = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     vertexColors: true,
@@ -540,7 +621,7 @@ onMounted(async () => {
     side: THREE.DoubleSide,
     depthWrite: false
   })
-  for (let i = 0; i < 38; i += 1) {
+  for (let i = 0; i < quality.driftingPetals; i += 1) {
     const petal = new THREE.Mesh(driftingPetalGeo, driftingPetalMaterial.clone())
     const angle = Math.random() * Math.PI * 2
     const radius = 1.4 + Math.random() * 8.4
@@ -563,7 +644,7 @@ onMounted(async () => {
     clearcoat: 0.7
   })
   for (let i = 0; i < 18; i += 1) {
-    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 12), leafMaterial)
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.34, quality.smallSphereSegments, quality.smallSphereRings), leafMaterial)
     const angle = (i / 18) * Math.PI * 2
     const radius = 2.4 + Math.sin(i) * 0.5
     leaf.position.set(Math.cos(angle) * radius, -0.65 + Math.sin(i * 2) * 0.25, Math.sin(angle) * radius)
@@ -585,7 +666,7 @@ onMounted(async () => {
     opacity: 0.82
   })
   for (let i = 0; i < 12; i += 1) {
-    const pad = new THREE.Mesh(new THREE.CircleGeometry(0.38 + Math.random() * 0.18, 34, 0.35, Math.PI * 1.82), lilyPadMaterial)
+    const pad = new THREE.Mesh(new THREE.CircleGeometry(0.38 + Math.random() * 0.18, quality.smallRoundSegments, 0.35, Math.PI * 1.82), lilyPadMaterial)
     const angle = (i / 12) * Math.PI * 2
     const radius = 3.8 + Math.sin(i * 1.7) * 1.35
     pad.position.set(Math.cos(angle) * radius, -1.48, Math.sin(angle) * radius)
@@ -598,7 +679,7 @@ onMounted(async () => {
 
   const butterflyGroup = new THREE.Group()
   scene.add(butterflyGroup)
-  const butterflies = Array.from({ length: 24 }, (_, i) => createButterfly(i))
+  const butterflies = Array.from({ length: quality.butterflies }, (_, i) => createButterfly(i, quality))
   butterflies.forEach((butterfly) => butterflyGroup.add(butterfly))
 
   const heroAnimals = [
@@ -636,7 +717,7 @@ onMounted(async () => {
   })
 
   const particleGeometry = new THREE.BufferGeometry()
-  const particleCount = 1800
+  const particleCount = quality.particles
   const particlePositions = new Float32Array(particleCount * 3)
   const particleSeeds = new Float32Array(particleCount)
   for (let i = 0; i < particleCount; i += 1) {
@@ -662,7 +743,7 @@ onMounted(async () => {
   scene.add(particles)
 
   const fireflyGeometry = new THREE.BufferGeometry()
-  const fireflyCount = 420
+  const fireflyCount = quality.fireflies
   const fireflyPositions = new Float32Array(fireflyCount * 3)
   const fireflySeeds = new Float32Array(fireflyCount)
   for (let i = 0; i < fireflyCount; i += 1) {
@@ -687,7 +768,7 @@ onMounted(async () => {
   scene.add(fireflies)
 
   const heroFireflyGeometry = new THREE.BufferGeometry()
-  const heroFireflyCount = 180
+  const heroFireflyCount = quality.heroFireflies
   const heroFireflyPositions = new Float32Array(heroFireflyCount * 3)
   const heroFireflySeeds = new Float32Array(heroFireflyCount)
   for (let i = 0; i < heroFireflyCount; i += 1) {
@@ -765,6 +846,7 @@ onMounted(async () => {
     const { width, height } = wrap.getBoundingClientRect()
     camera.aspect = width / height
     camera.updateProjectionMatrix()
+    renderer?.setPixelRatio(Math.min(window.devicePixelRatio, quality.pixelRatio))
     renderer?.setSize(width, height, false)
   }
   window.addEventListener("resize", resize)
@@ -791,8 +873,14 @@ onMounted(async () => {
   const heroFireflyArray = heroFireflyPosition.array as Float32Array
   let completionPulseReady = true
   let completionPulseStart = -10
+  let lastFrameTime = 0
 
   const animate = (now = performance.now()) => {
+    frame = requestAnimationFrame(animate)
+    if (document.hidden) return
+    if (quality.frameInterval > 0 && now - lastFrameTime < quality.frameInterval) return
+    lastFrameTime = now
+
     const time = now * 0.001
     const scrollProgress = clamp01(state.scroll)
     const bloomProgress = smoothstep01(clamp01(scrollProgress * 1.18 + 0.02))
@@ -1150,7 +1238,6 @@ onMounted(async () => {
     camera.lookAt(0.5, 0.35 + bloomProgress * 0.5, 0)
 
     renderer?.render(scene, camera)
-    frame = requestAnimationFrame(animate)
   }
 
   animate()
@@ -1290,7 +1377,7 @@ function createGlowPetalGeometry(length = 0.7, width = 0.24, segments = 14) {
   return geometry
 }
 
-function createGlowingFlower(index: number) {
+function createGlowingFlower(index: number, quality: SceneQuality) {
   const palette = [0xff91c8, 0xffd879, 0x9dffcc, 0xbde8ff, 0xf8d7ff, 0xffffff]
   const tint = palette[index % palette.length]
   const group = new THREE.Group()
@@ -1315,7 +1402,7 @@ function createGlowingFlower(index: number) {
     side: THREE.DoubleSide
   })
   for (let i = 0; i < petalCount; i += 1) {
-    const petal = new THREE.Mesh(new THREE.CircleGeometry(0.26, 28), petalMaterial.clone())
+    const petal = new THREE.Mesh(new THREE.CircleGeometry(0.26, quality.glowCircleSegments), petalMaterial.clone())
     const angle = (i / petalCount) * Math.PI * 2
     petal.position.set(Math.cos(angle) * 0.27, Math.sin(angle) * 0.27, 0)
     petal.rotation.z = angle
@@ -1328,7 +1415,7 @@ function createGlowingFlower(index: number) {
   }
 
   const core = new THREE.Mesh(
-    new THREE.CircleGeometry(0.16, 28),
+    new THREE.CircleGeometry(0.16, quality.glowCircleSegments),
     new THREE.MeshBasicMaterial({
       color: 0xfff4c7,
       transparent: true,
@@ -1341,7 +1428,7 @@ function createGlowingFlower(index: number) {
   group.add(core)
 
   const halo = new THREE.Mesh(
-    new THREE.CircleGeometry(0.72, 44),
+    new THREE.CircleGeometry(0.72, quality.glowHaloSegments),
     new THREE.MeshBasicMaterial({
       color: tint,
       transparent: true,
@@ -1598,16 +1685,16 @@ function createLightRibbon(index: number) {
   return ribbon
 }
 
-function createWingGeometry(scale = 1) {
+function createWingGeometry(scale = 1, segments = 28) {
   const shape = new THREE.Shape()
   shape.moveTo(0, 0)
   shape.bezierCurveTo(-0.08 * scale, 0.34 * scale, 0.18 * scale, 0.62 * scale, 0.45 * scale, 0.48 * scale)
   shape.bezierCurveTo(0.72 * scale, 0.34 * scale, 0.58 * scale, 0.02 * scale, 0.08 * scale, -0.08 * scale)
   shape.bezierCurveTo(0.03 * scale, -0.04 * scale, 0.01 * scale, -0.02 * scale, 0, 0)
-  return new THREE.ShapeGeometry(shape, 28)
+  return new THREE.ShapeGeometry(shape, segments)
 }
 
-function createButterfly(index: number) {
+function createButterfly(index: number, quality: SceneQuality) {
   const group = new THREE.Group()
   const body = new THREE.Mesh(
     new THREE.CapsuleGeometry(0.035, 0.24, 8, 14),
@@ -1635,8 +1722,8 @@ function createButterfly(index: number) {
     side: THREE.DoubleSide,
     depthWrite: false
   })
-  const wingGeometry = createWingGeometry(0.72)
-  const innerWingGeometry = createWingGeometry(0.42)
+  const wingGeometry = createWingGeometry(0.72, quality.wingSegments)
+  const innerWingGeometry = createWingGeometry(0.42, Math.max(14, quality.wingSegments - 6))
   const left = new THREE.Mesh(wingGeometry, material)
   const right = new THREE.Mesh(wingGeometry, material.clone())
   const leftInner = new THREE.Mesh(innerWingGeometry, innerMaterial)
