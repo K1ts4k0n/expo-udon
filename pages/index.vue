@@ -115,8 +115,10 @@
             <span class="image-expand-hint">{{ page.zones.openLabel }}</span>
           </figure>
           <div class="zone-card__content">
-            <p class="zone-card__number">{{ zone.number }}</p>
-            <h3>{{ zone.title }}</h3>
+            <div class="zone-card__heading">
+              <p class="zone-card__number">{{ zone.number }}</p>
+              <h3>{{ zone.title }}</h3>
+            </div>
             <p>{{ zone.text }}</p>
           </div>
         </TiltCard>
@@ -322,16 +324,6 @@
           </div>
         </article>
 
-        <article class="aboutme-card aboutme-education" data-reveal>
-          <h3>{{ page.aboutMe.educationTitle }}</h3>
-          <div class="education-list">
-            <div v-for="item in page.aboutMe.education" :key="item.title">
-              <strong>{{ item.title }}</strong>
-              <span>{{ item.school }}</span>
-              <small v-if="item.detail">{{ item.detail }}</small>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -549,21 +541,14 @@ const pages = {
       personal: [
         { label: "รหัสนักศึกษา", value: "66040233104" },
         { label: "มหาวิทยาลัย", value: "มหาวิทยาลัยราชภัฏอุดรธานี" },
-        { label: "สาขา", value: "IT คณะวิทยาศาสตร์ (ปี 3)" }
+        { label: "สาขา", value: "IT คณะวิทยาศาสตร์ (ปี 4)" }
       ],
-      skillsTitle: "ทักษะและความสนใจ",
-      interestLabel: "ความสนใจ:",
-      interests: "React, Node.js, Java, JavaScript",
-      skillLabel: "ทักษะ:",
-      skills: "HTML, CSS, Python, Java",
-      skillTags: ["React", "Node.js", "Java", "JavaScript", "Python", "HTML/CSS"],
-      educationTitle: "ประวัติการศึกษา",
-      education: [
-        { title: "ปริญญาตรี (ปัจจุบัน)", school: "มหาวิทยาลัยราชภัฏอุดรธานี", detail: "สาขา IT คณะวิทยาศาสตร์" },
-        { title: "ปวช.", school: "วิทยาลัยเทคนิคอุดรธานี", detail: "" },
-        { title: "มัธยมต้น", school: "โรงเรียนประจักษ์ศิลปาคาร", detail: "" },
-        { title: "ประถมศึกษา", school: "โรงเรียนอุดรคริสเตียนวิทยา", detail: "" }
-      ]
+      skillsTitle: "เทคโนโลยีที่ใช้สร้างเว็บไซต์",
+      interestLabel: "ภาษา:",
+      interests: "TypeScript, JavaScript, HTML, CSS",
+      skillLabel: "เฟรมเวิร์กและไลบรารี:",
+      skills: "Nuxt 3, Vue 3, GSAP, Three.js และ Sanity",
+      skillTags: ["TypeScript", "JavaScript", "HTML", "CSS", "Nuxt 3", "Vue 3", "GSAP", "Three.js", "Sanity"]
     },
     zones: {
       eyebrow: "Exhibition Zones",
@@ -919,21 +904,14 @@ const pages = {
       personal: [
         { label: "Student ID", value: "66040233104" },
         { label: "University", value: "Udon Thani Rajabhat University" },
-        { label: "Major", value: "IT, Faculty of Science (Year 3)" }
+        { label: "Major", value: "IT, Faculty of Science (Year 4)" }
       ],
-      skillsTitle: "Skills and Interests",
-      interestLabel: "Interests:",
-      interests: "React, Node.js, Java, JavaScript",
-      skillLabel: "Skills:",
-      skills: "HTML, CSS, Python, Java",
-      skillTags: ["React", "Node.js", "Java", "JavaScript", "Python", "HTML/CSS"],
-      educationTitle: "Education",
-      education: [
-        { title: "Bachelor's Degree (Current)", school: "Udon Thani Rajabhat University", detail: "IT, Faculty of Science" },
-        { title: "Vocational Certificate", school: "Udon Thani Technical College", detail: "" },
-        { title: "Lower Secondary", school: "Prachaksinlapakhan School", detail: "" },
-        { title: "Primary School", school: "Udon Christian Wittaya School", detail: "" }
-      ]
+      skillsTitle: "Website Technologies",
+      interestLabel: "Languages:",
+      interests: "TypeScript, JavaScript, HTML, CSS",
+      skillLabel: "Frameworks and libraries:",
+      skills: "Nuxt 3, Vue 3, GSAP, Three.js, and Sanity",
+      skillTags: ["TypeScript", "JavaScript", "HTML", "CSS", "Nuxt 3", "Vue 3", "GSAP", "Three.js", "Sanity"]
     },
     zones: {
       eyebrow: "Exhibition Zones",
@@ -1288,21 +1266,14 @@ const pages = {
       personal: [
         { label: "学号", value: "66040233104" },
         { label: "大学", value: "Udon Thani Rajabhat University" },
-        { label: "专业", value: "IT，科学学院（三年级）" }
+        { label: "专业", value: "IT，科学学院（四年级）" }
       ],
-      skillsTitle: "技能与兴趣",
-      interestLabel: "兴趣：",
-      interests: "React, Node.js, Java, JavaScript",
-      skillLabel: "技能：",
-      skills: "HTML, CSS, Python, Java",
-      skillTags: ["React", "Node.js", "Java", "JavaScript", "Python", "HTML/CSS"],
-      educationTitle: "教育经历",
-      education: [
-        { title: "本科（目前）", school: "Udon Thani Rajabhat University", detail: "IT，科学学院" },
-        { title: "职业证书", school: "Udon Thani Technical College", detail: "" },
-        { title: "初中", school: "Prachaksinlapakhan School", detail: "" },
-        { title: "小学", school: "Udon Christian Wittaya School", detail: "" }
-      ]
+      skillsTitle: "网站开发技术",
+      interestLabel: "编程语言：",
+      interests: "TypeScript, JavaScript, HTML, CSS",
+      skillLabel: "框架与库：",
+      skills: "Nuxt 3、Vue 3、GSAP、Three.js 和 Sanity",
+      skillTags: ["TypeScript", "JavaScript", "HTML", "CSS", "Nuxt 3", "Vue 3", "GSAP", "Three.js", "Sanity"]
     },
     zones: {
       eyebrow: "Exhibition Zones",

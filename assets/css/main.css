@@ -1193,50 +1193,6 @@ h3 {
   box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.12);
 }
 
-.aboutme-education {
-  grid-column: 1 / -1;
-}
-
-.education-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.education-list div {
-  min-height: 128px;
-  padding: 16px 16px 16px 18px;
-  border-left: 2px solid rgba(248, 214, 122, 0.56);
-  border-radius: 16px;
-  background: rgba(255, 253, 248, 0.055);
-}
-
-.education-list strong,
-.education-list span,
-.education-list small {
-  display: block;
-  overflow-wrap: break-word;
-}
-
-.education-list strong {
-  color: var(--cream);
-  font-size: clamp(1rem, 1.25vw, 1.16rem);
-  line-height: 1.35;
-}
-
-.education-list span {
-  margin-top: 0.55rem;
-  font-weight: 800;
-  line-height: 1.45;
-}
-
-.education-list small {
-  margin-top: 0.25rem;
-  font-size: 0.84rem;
-  font-weight: 750;
-  line-height: 1.45;
-}
-
 .zone-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1341,10 +1297,7 @@ h3 {
 }
 
 .zone-card__number {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 4;
+  flex: 0 0 auto;
   display: grid;
   place-items: center;
   width: clamp(3.2rem, 4.5vw, 4.5rem);
@@ -1364,6 +1317,13 @@ h3 {
   backdrop-filter: blur(16px);
 }
 
+.zone-card__heading {
+  display: flex;
+  gap: clamp(0.8rem, 1.2vw, 1.1rem);
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
 .zone-card__content {
   position: relative;
   z-index: 3;
@@ -1377,9 +1337,11 @@ h3 {
 }
 
 .zone-card__content h3 {
-  margin-bottom: 0.65rem;
+  min-width: 0;
+  margin: 0;
   font-size: clamp(1.2rem, 1.8vw, 1.72rem);
   line-height: 1.16;
+  overflow-wrap: anywhere;
 }
 
 .zone-card__content > p:not(.zone-card__number) {
@@ -2434,8 +2396,7 @@ h3 {
   }
 
   .masterplan-stats,
-  .masterplan-hotspots,
-  .education-list {
+  .masterplan-hotspots {
     grid-template-columns: 1fr;
   }
 
